@@ -30,7 +30,7 @@ docker run --rm \
   -v "${VOLUME_NAME}:/data" \
   -v "$(realpath "$BACKUP_FILE"):/backup.tar.gz:ro" \
   alpine \
-  sh -c "rm -rf /data/* /data/.[!.]* 2>/dev/null; tar xzf /backup.tar.gz -C /data"
+  sh -c "tar tzf /backup.tar.gz >/dev/null && rm -rf /data/* /data/.[!.]* && tar xzf /backup.tar.gz -C /data"
 
 echo "→ Starting n8n..."
 docker compose start n8n 2>/dev/null || docker compose up -d
